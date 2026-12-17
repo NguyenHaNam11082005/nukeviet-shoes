@@ -227,22 +227,55 @@
         $("#combo_discount_order_box").load(urloadcart + '&t=3');
         $("#total").load(urloadcart + '&coupons_check=1&coupons_code={COUPONS_CODE}&t=2');
         
-        $("#fpost").submit(function(e) {
+
+
+
+
+
+
+
+       $("#fpost").off('submit').on('submit', function(e) {
             e.preventDefault();
+            var $form = $(this);
+            var $btn = $form.find('button[type="submit"], button.btn-primary');
+            $btn.prop('disabled', true);
+
             $.ajax({
-                type : 'POST',
-                url : nv_base_siteurl + 'index.php?' + nv_lang_variable + '=' + nv_lang_data + '&' + nv_name_variable + '=' + nv_module_name + '&' + nv_fc_variable + '=order&nocache=' + new Date().getTime(),
-                data : $(this).serialize(),
-                success : function(json) {
-                    if (json.error) {
+                type: 'POST',
+                url: window.location.href,
+                data: $form.serialize(),
+                dataType: 'json',
+                success: function(json) {
+                    if (json && json.error) {
                         alert(json.msg);
-                        $('#' + json.input).focus();
-                    } else {
+                        if (json.input) {
+                            $('#' + json.input).focus();
+                        }
+                        $btn.prop('disabled', false);
+                    } else if (json && json.redirect) {
                         window.location.href = json.redirect;
+                    } else {
+                        alert('Phản hồi không hợp lệ từ order.php (thiếu redirect).');
+                        $btn.prop('disabled', false);
                     }
+                },
+                error: function(xhr) {
+                    console.log('ORDER ERROR:', xhr.status, xhr.responseText);
+                    alert('Lỗi đặt hàng (HTTP ' + xhr.status + '). Xem chi tiết ở Console (F12).');
+                    $btn.prop('disabled', false);
                 }
             });
+            return false;
         });
+
+
+
+
+
+
+
+
+
     });
 </script>
 <!-- BEGIN: shipping_javascript -->

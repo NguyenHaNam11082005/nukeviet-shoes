@@ -156,8 +156,13 @@ $where = [];
 $params = [];
 
 if ($q !== '') {
-    $where[] = '(c.warranty_code LIKE :q OR c.order_code LIKE :q OR c.customer_name LIKE :q OR c.customer_phone LIKE :q OR c.product_title LIKE :q)';
-    $params[':q'] = '%' . $q . '%';
+    $where[] = '(c.warranty_code LIKE :q1 OR c.order_code LIKE :q2 OR c.customer_name LIKE :q3 OR c.customer_phone LIKE :q4 OR c.product_title LIKE :q5)';
+    $q_like = '%' . $q . '%';
+    $params[':q1'] = $q_like;
+    $params[':q2'] = $q_like;
+    $params[':q3'] = $q_like;
+    $params[':q4'] = $q_like;
+    $params[':q5'] = $q_like;
 }
 
 if ($filter_status === 'active') {

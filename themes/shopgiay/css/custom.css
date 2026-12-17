@@ -531,3 +531,192 @@ body {
 .shoe-coupon-ticket:hover .shoe-coupon-btn {
     background: var(--shoe-primary);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 1. Phủ kín nền xám cho khu vực Menu & trắng cho Header để mất hẳn dải xanh */
+body,
+.body-bg,
+.section-nav {
+    background-color: #f5f5f5 !important;
+    background-image: none !important;
+}
+header#top,
+.section-header-bar {
+    background-color: #ffffff !important;
+    background-image: none !important;
+}
+
+/* 2. Trả .shoe-trust-bar về block và chỉ dàn flex ở hàng con bên trong */
+.shoe-trust-bar {
+    display: block !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #eaeaea !important;
+    padding: 10px 0 !important;
+}
+.shoe-trust-bar .wraper,
+.shoe-trust-bar .container {
+    max-width: 1170px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 15px !important;
+}
+.shoe-trust-bar .row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin: 0 !important;
+}
+.shoe-trust-bar .row::before,
+.shoe-trust-bar .row::after {
+    display: none !important;
+    content: none !important;
+}
+.shoe-trust-bar [class*="col-"] {
+    float: none !important;
+    flex: 1 !important;
+    width: auto !important;
+    text-align: center !important;
+    padding: 0 8px !important;
+    white-space: normal !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 1. Ẩn hẳn thanh top-bar trắng trống trên cùng */
+.section-header-bar,
+.second-nav {
+    display: none !important;
+}
+
+/* 2. Thu gọn Header, đặt Logo và Slogan nằm ngang hàng, hết khoảng trắng thừa */
+#header {
+    padding: 8px 15px !important;
+    min-height: auto !important;
+    background: #ffffff !important;
+}
+#header .logo {
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+#header .logo img {
+    max-height: 68px !important;
+    width: auto !important;
+    /* Xóa viền nền xám nhạt của ảnh logo khi đặt trên nền trắng */
+    mix-blend-mode: multiply;
+}
+#header .logo .site_description,
+#header .logo h2,
+#header .logo span {
+    font-style: normal !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #111111 !important;
+    margin: 0 !important;
+}
+
+/* 3. Xóa màu xanh dương mặc định trên Menu, đổi sang Đỏ Cam #ff3e3e */
+#menusite .navbar-default .navbar-nav > .active > a,
+#menusite .navbar-default .navbar-nav > .active > a:hover,
+#menusite .navbar-default .navbar-nav > li > a:hover,
+#menusite .navbar-default .navbar-nav > .open > a {
+    background-color: #ff3e3e !important;
+    color: #ffffff !important;
+}
+
+/* 4. Đổi nút kính lúp Tìm kiếm từ xanh dương sang Đỏ Cam cho đồng bộ */
+.headerSearch .btn,
+.headerSearch .btn-info {
+    background-color: #ff3e3e !important;
+    border-color: #ff3e3e !important;
+    color: #ffffff !important;
+}
+
+
+/* Cụm Hotline & Nút Bảo hành ở góc phải Header */
+.header-right-info {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 22px;
+    padding: 12px 0;
+    flex-wrap: wrap;
+}
+.header-right-info .hr-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.header-right-info .hr-item i {
+    font-size: 26px;
+    color: #ff3e3e;
+}
+.header-right-info .hr-label {
+    display: block;
+    font-size: 11px;
+    color: #666666;
+    line-height: 1.2;
+}
+.header-right-info .hr-value {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #111111;
+    text-decoration: none;
+    line-height: 1.3;
+}
+.header-right-info .hr-btn {
+    background-color: #ff3e3e;
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 4px;
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+.header-right-info .hr-btn:hover {
+    background-color: #111111;
+}
+
+

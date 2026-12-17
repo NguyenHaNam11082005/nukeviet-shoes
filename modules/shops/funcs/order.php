@@ -586,6 +586,40 @@ if ($nv_Request->isset_request('postorder', 'post')) {
             ];
             $userid = isset($user_info['userid']) and ! empty($user_info['userid']) ? $user_info['userid'] : 0;
             nv_insert_notification($module_name, empty($order_info) ? 'order_new' : 'order_edit', $content, 0, $userid, 1);
+// [CUSTOM DAY 10] Kich hoat Plugin Hook tu dong cap the bao hanh dien tu
+            if (empty($order_info) && !empty($GLOBALS['nv_shoes_warranty_order_hook']) && is_callable($GLOBALS['nv_shoes_warranty_order_hook'])) {
+                try {
+                    call_user_func($GLOBALS['nv_shoes_warranty_order_hook'], [
+                        'order_id' => $order_id,
+                        'order_code' => $data_order['order_code'],
+                        'order_name' => $data_order['order_name'],
+                        'order_phone' => $data_order['order_phone'],
+                        'order_time' => $data_order['order_time'],
+                        'shops_module_data' => $module_data
+                    ]);
+                } catch (\Throwable $e) {
+                    // Khong lam gian doan luong dat hang neu plugin gap loi
+                }
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
             // Chuyen trang xem thong tin don hang vua dat
             unset($_SESSION[$module_data . '_cart']);

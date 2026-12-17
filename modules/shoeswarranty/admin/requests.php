@@ -84,8 +84,13 @@ $where = [];
 $params = [];
 
 if ($q !== '') {
-    $where[] = '(c.warranty_code LIKE :q OR c.order_code LIKE :q OR c.customer_name LIKE :q OR c.customer_phone LIKE :q OR r.reason LIKE :q)';
-    $params[':q'] = '%' . $q . '%';
+    $where[] = '(c.warranty_code LIKE :q1 OR c.order_code LIKE :q2 OR c.customer_name LIKE :q3 OR c.customer_phone LIKE :q4 OR r.reason LIKE :q5)';
+    $q_like = '%' . $q . '%';
+    $params[':q1'] = $q_like;
+    $params[':q2'] = $q_like;
+    $params[':q3'] = $q_like;
+    $params[':q4'] = $q_like;
+    $params[':q5'] = $q_like;
 }
 if ($filter_status >= 0 and $filter_status <= 3) {
     $where[] = 'r.status = :status';
@@ -132,9 +137,15 @@ if ($success !== '') {
 
 // Hien thi khung xu ly duyet yeu cau neu dang chon
 if ($process_row) {
-    $type_text = $process_row['request_type'] === 'exchange_size'
-        ? $lang_module['req_type_exchange'] . ' (Size ' . nv_htmlspecialchars($process_row['shoe_size']) . ' -> Size ' . nv_htmlspecialchars($process_row['target_size']) . ')'
-        : $lang_module['req_type_repair'];
+    if ($process_row['request_type'] === 'exchange_size') {
+        if ((int) $process_row['status'] === 2) {
+            $type_text = $lang_module['req_type_exchange'] . ' (Đã đổi sang Size ' . nv_htmlspecialchars($process_row['target_size']) . ')';
+        } else {
+            $type_text = $lang_module['req_type_exchange'] . ' (Size ' . nv_htmlspecialchars($process_row['shoe_size']) . ' -> Size ' . nv_htmlspecialchars($process_row['target_size']) . ')';
+        }
+    } else {
+        $type_text = $lang_module['req_type_repair'];
+    }
 
     $xtpl->assign('PROC', [
         'id' => $process_row['id'],
@@ -193,9 +204,16 @@ $status_badges = [
 
 if (!empty($rows)) {
     foreach ($rows as $row) {
-        $type_badge = $row['request_type'] === 'exchange_size'
-            ? '<span class="label label-primary">' . $lang_module['req_type_exchange'] . '</span><br><small>Size ' . nv_htmlspecialchars($row['shoe_size']) . ' &rarr; <strong>Size ' . nv_htmlspecialchars($row['target_size']) . '</strong></small>'
-            : '<span class="label label-default">' . $lang_module['req_type_repair'] . '</span>';
+        if ($row['request_type'] === 'exchange_size') {
+            if ((int) $row['status'] === 2) {
+                $size_detail = '<small>Đã đổi sang <strong>Size ' . nv_htmlspecialchars($row['target_size']) . '</strong></small>';
+            } else {
+                $size_detail = '<small>Size ' . nv_htmlspecialchars($row['shoe_size']) . ' &rarr; <strong>Size ' . nv_htmlspecialchars($row['target_size']) . '</strong></small>';
+            }
+            $type_badge = '<span class="label label-primary">' . $lang_module['req_type_exchange'] . '</span><br>' . $size_detail;
+        } else {
+            $type_badge = '<span class="label label-default">' . $lang_module['req_type_repair'] . '</span>';
+        }
 
         $img_html = '';
         if (!empty($row['evidence_image'])) {

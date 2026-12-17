@@ -112,6 +112,12 @@
                     <div class="admin-links margin-bottom mb-2">{ADMINLINK}</div>
                     <!-- END: adminlink -->
                     <!-- BEGIN: social_icon -->
+
+
+
+
+<!-- 
+
                     <div class="panel panel-default socialicon-wrap">
                         <div class="panel-body">
                             <div class="socialicon">
@@ -122,6 +128,14 @@
                     </div>
                     <!-- END: social_icon -->
                 </div>
+
+-->
+
+
+
+
+
+
                 <div class="col-xs-24 col-sm-14 col-md-14">
                     <ul class="product-info">
                         <li class="info-title"><h1 itemprop="name">{TITLE}</h1></li>
